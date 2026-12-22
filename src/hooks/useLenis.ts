@@ -9,6 +9,16 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+let activeLenis: Lenis | null = null;
+
+export function stopLenis() {
+  activeLenis?.stop();
+}
+
+export function startLenis() {
+  activeLenis?.start();
+}
+
 export function useLenis() {
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -24,6 +34,7 @@ export function useLenis() {
     });
 
     lenisRef.current = lenis;
+    activeLenis = lenis;
 
     // Connect Lenis to GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
@@ -39,6 +50,9 @@ export function useLenis() {
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
       lenisRef.current = null;
+      if (activeLenis === lenis) {
+        activeLenis = null;
+      }
     };
   }, []);
 

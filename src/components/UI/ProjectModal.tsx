@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { Project } from "@/data/projects";
 import { X, ExternalLink, CheckCircle2, Download } from "lucide-react";
 import { gsap } from "gsap";
+import { stopLenis, startLenis } from "@/hooks/useLenis";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -13,26 +14,51 @@ interface ProjectModalProps {
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   const overlayRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (project) {
-      document.body.style.overflow = "hidden";
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          overlayRef.current,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.4, ease: "power2.out" }
-        );
-        gsap.fromTo(
-          modalRef.current,
-          { y: 40, opacity: 0, scale: 0.96 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "power3.out", delay: 0.1 }
-        );
-      });
-      return () => ctx.revert();
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!project) return;
+
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    stopLenis();
+
+    const preventBackgroundScroll = (e: WheelEvent | TouchEvent) => {
+      const target = e.target as Node | null;
+      if (target && contentRef.current?.contains(target)) {
+        const el = contentRef.current;
+        if (el.scrollHeight > el.clientHeight) return;
+      }
+      e.preventDefault();
+    };
+
+    const overlay = overlayRef.current;
+    overlay?.addEventListener("wheel", preventBackgroundScroll, { passive: false });
+    overlay?.addEventListener("touchmove", preventBackgroundScroll, { passive: false });
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        overlayRef.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.4, ease: "power2.out" }
+      );
+      gsap.fromTo(
+        modalRef.current,
+        { y: 40, opacity: 0, scale: 0.96 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "power3.out", delay: 0.1 }
+      );
+    });
+
+    return () => {
+      ctx.revert();
+      overlay?.removeEventListener("wheel", preventBackgroundScroll);
+      overlay?.removeEventListener("touchmove", preventBackgroundScroll);
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      startLenis();
+    };
   }, [project]);
 
   if (!project) return null;
@@ -56,7 +82,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     <div
       ref={overlayRef}
       data-lenis-prevent
-      className="fixed inset-0 z-[9990] flex items-center justify-center p-4 sm:p-6 md:p-8 bg-[#0A0406]/90 backdrop-blur-md"
+      className="fixed inset-0 z-[9990] flex items-center justify-center p-4 sm:p-6 md:p-8 bg-[#0A0406]/90 backdrop-blur-md overscroll-contain"
       onClick={handleClose}
     >
       <div
@@ -86,7 +112,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
 
         {/* Scrollable Main Content Body */}
-        <div data-lenis-prevent className="flex-1 overflow-y-auto py-4 space-y-6 pr-2 no-scrollbar">
+        <div
+          ref={contentRef}
+          data-lenis-prevent
+          className="flex-1 overflow-y-auto overscroll-contain py-4 space-y-6 pr-2 no-scrollbar"
+        >
           {/* Title & Subtitle */}
           <div>
             <h2 className="font-display text-3xl sm:text-5xl text-[#F5EBE6] mb-1 font-light">
