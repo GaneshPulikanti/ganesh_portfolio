@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
     techStack: ["OpenAI GPT-4", "FastAPI", "React", "Python", "Tailwind CSS", "PostgreSQL"],
     metrics: ["500+ Daily Custom Recipes", "Zero Food Waste Focus", "Sub-1s Recipe Generation"],
     links: {
-      github: "https://github.com/GaneshPulikanti/Recipe-GPT",
+      github: "https://github.com/GaneshPulikanti/Recipe",
       live: "https://recipe-gpt-frontend.vercel.app",
     },
     accentColor: "#C43859",

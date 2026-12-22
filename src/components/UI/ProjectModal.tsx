@@ -208,7 +208,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               data-magnetic
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40"
             >
-              <span>LAUNCH VERCEL APP</span>
+              <span>VISIT SITE</span>
               <ExternalLink className="w-4 h-4" />
             </a>
           )}
