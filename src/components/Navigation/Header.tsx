@@ -151,7 +151,7 @@ export const Header: React.FC = () => {
                 GITHUB
               </a>
               <a
-                href="https://linkedin.com/in/ganesh-pulikanti"
+                href="https://www.linkedin.com/in/ganesh-pulikanti-8b46362a5/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2 rounded-full bg-[#16080E] border border-[#C43859]/30 text-[#F5EBE6] font-code text-xs"

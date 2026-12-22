@@ -142,7 +142,7 @@ export const ContactSection: React.FC = () => {
               </a>
 
               <a
-                href="https://linkedin.com/in/ganesh-pulikanti"
+                href="https://www.linkedin.com/in/ganesh-pulikanti-8b46362a5/"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-magnetic

@@ -78,7 +78,7 @@ export const PROJECTS: Project[] = [
     metrics: ["15,000+ Farmers Onboarded", "94.8% Disease Detection Accuracy", "National Hackathon Winner"],
     links: {
       github: "https://github.com/GaneshPulikanti/Smart-Kisan-Mitra",
-      live: "https://smart-kisan-mitra.vercel.app",
+      live: "https://smart-kisan-mitra-wine.vercel.app/",
     },
     accentColor: "#8B1E3F",
   },
