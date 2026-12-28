@@ -139,16 +139,65 @@ export const PROJECTS: Project[] = [
     id: "maya",
     number: "02",
     title: "MAYA",
-    subtitle: "AI Conversational Assistant & Real-time Web Canvas",
+    subtitle: "Empathetic AI Companion with Voice Mode, Vision & RAG Memory",
     category: "ARTIFICIAL INTELLIGENCE / NLP & VOICE",
     year: "2024",
+    status: "Web & Android APK",
     role: "Lead AI Engineer & System Architect",
     description:
-      "A multimodal conversational intelligence platform featuring sub-100ms streaming voice synthesis, dynamic web canvas rendering, and zero-latency vector context memory.",
+      "A multimodal AI companion built with FastAPI, React 18, Groq LLM multi-model failover, ChromaDB RAG vector search, and Capacitor Android native voice recording.",
     longDescription:
-      "MAYA was engineered to blur the line between human dialogue and computer execution. Powered by a custom LLM orchestration pipeline with RAG vector search, MAYA renders dynamic UI widgets, executes code live on canvas, and delivers ultra-natural voice interactions. Production release APK Android package included.",
-    techStack: ["PyTorch", "FastAPI", "Next.js", "WebSockets", "Pinecone", "Capacitor 6", "GSAP"],
+      "MAYA was engineered to feel like a calm, empathetic sanctuary across Web and Android. Backed by an async FastAPI + PostgreSQL pipeline with Groq LLM multi-model failover, ChromaDB document retrieval, and persistent user memory, MAYA supports @ image vision mentions, clean Orpheus TTS voice conversations, shareable read-only chats, and Android App Links deep linking. Production Android APK included.",
+    techStack: ["FastAPI", "React 18", "Vite", "Groq LLM", "ChromaDB", "PostgreSQL", "Capacitor 8", "Tailwind CSS"],
     metrics: ["< 90ms Voice Latency", "10K+ Active Sessions", "4.9/5 User Rating"],
+    highlights: [
+      "Automatic Groq LLM multi-model failover with deprecated-model mapping for reliable responses",
+      "Real-time Voice Mode with Groq Orpheus TTS synthesis and custom native Capacitor Android AudioRecorder plugin",
+      "Contextual @ image mention vision analysis backed by dynamic media path resolution",
+      "Document Hub for drag-and-drop PDF & image uploads indexed into ChromaDB for grounded RAG Q&A",
+      "Long-term user memory bank persisted in PostgreSQL via async SQLAlchemy & AsyncPG",
+      "Instant launch with persistent JWT authentication, shareable read-only chat links & Android App Links",
+    ],
+    installNotes: [
+      {
+        platform: "Android (APK Sideload)",
+        note: "Download the APK directly below and allow Install from Unknown Sources on first install. Shared Maya links open directly inside the app via Android App Links.",
+      },
+      {
+        platform: "Web Sanctuary",
+        note: "Available instantly at maya-companian.vercel.app — sign up or log in to sync chat history, memories, and documents across devices.",
+      },
+    ],
+    media: {
+      poster: "/projects/maya/00_intro.png",
+      screenshots: [
+        {
+          src: "/projects/maya/00_intro.png",
+          alt: "Maya brand overview slide",
+          caption: "Maya — your empathetic, caring, and thoughtful AI companion across Web & Android.",
+        },
+        {
+          src: "/projects/maya/01_landing.png",
+          alt: "Maya live login sanctuary screenshot",
+          caption: "Live screenshot of Maya's calm blush-and-wine login sanctuary on maya-companian.vercel.app.",
+        },
+        {
+          src: "/projects/maya/02_chat.png",
+          alt: "Maya chat and @ image vision showcase",
+          caption: "UI showcase of conversational threads, @ image vision mentions, and Groq auto-failover.",
+        },
+        {
+          src: "/projects/maya/03_voice.png",
+          alt: "Maya real-time voice mode showcase",
+          caption: "Architecture showcase of dual-path Web/Android voice capture, Orpheus TTS, and App Links.",
+        },
+        {
+          src: "/projects/maya/04_docs_memory.png",
+          alt: "Maya Document Hub and Memory showcase",
+          caption: "Architecture showcase of ChromaDB PDF/image RAG ingestion and persistent PostgreSQL memory.",
+        },
+      ],
+    },
     links: {
       github: "https://github.com/GaneshPulikanti/Maya-",
       live: "https://maya-companian.vercel.app",
@@ -163,13 +212,67 @@ export const PROJECTS: Project[] = [
     subtitle: "High-Performance Music Streaming & Native Android Application",
     category: "MOBILE & WEB / AUDIO ENGINEERING",
     year: "2024",
+    status: "v1.0.5 • Live Release",
     role: "Mobile Architect & UI/UX Specialist",
     description:
-      "A modern music streaming application built with React 18, Vite, Tailwind CSS, Zustand, Dexie IndexedDB, and Capacitor 6 Native Android background audio playback.",
+      "A modern music streaming application built with React 18, Vite, Tailwind CSS, Zustand, Dexie IndexedDB, real-time DOLCE Jam rooms, and Capacitor 6 Native Android playback.",
     longDescription:
-      "DOLCE (Italian for 'Sweet') brings a sweet, hyper-responsive listening experience across Web and Mobile. Features real-time LRCLIB synchronized lyrics, Dexie IndexedDB offline track downloads, adaptive ambient glow color extraction from cover art, and Android MediaSession background playback. Native release APK v1.0.5 available for immediate Android download.",
-    techStack: ["React 18", "Vite", "Tailwind CSS", "Zustand", "Dexie.js", "Capacitor 6", "MediaSession"],
+      "DOLCE (Italian for 'Sweet') brings an ad-free, hyper-responsive listening experience across Web and Native Android. Features a Spotify-grade multi-pass search engine, curated Telugu/Hindi/Global discovery playlists, DOLCE Jam synchronized listening rooms, real-time LRCLIB lyrics, Dexie IndexedDB offline downloads, adaptive ambient cover glow, and native Android MediaSession lock-screen controls.",
+    techStack: ["React 18", "Vite", "Tailwind CSS", "Zustand", "Dexie.js", "Capacitor 6", "MQTT / Jam", "MediaSession"],
     metrics: ["60+ FPS Fluid GPU UI", "Native Android Lock-screen Controls", "Dexie IndexedDB Offline Engine"],
+    highlights: [
+      "Spotify-grade multi-pass search & curated Discover dashboard featuring Global, Hindi & Telugu hits",
+      "DOLCE Jam rooms: listen together on separate devices with QoS 1 sync & heartbeat self-healing",
+      "Real-time LRCLIB synchronized lyrics with smooth 60+ FPS GPU-accelerated scrolling",
+      "Offline library & downloads backed by Dexie IndexedDB with persistent queue, likes & playlists",
+      "Continuous hands-free radio autoplay queue & adaptive ambient glow color extraction",
+      "Native Android background audio playback with system MediaSession lock-screen controls",
+    ],
+    installNotes: [
+      {
+        platform: "Android (Capacitor 6 APK)",
+        note: "Download the latest release APK directly below. For uninterrupted background & Jam playback on ColorOS/MIUI/OneUI, set battery usage to Allow Background Activity.",
+      },
+      {
+        platform: "Web App (Instant)",
+        note: "Stream directly in any browser at dolce-musicplayer.vercel.app — no account required to explore Discover, Search, or start a Jam room.",
+      },
+    ],
+    media: {
+      poster: "/projects/dolce/00_intro.png",
+      screenshots: [
+        {
+          src: "/projects/dolce/00_intro.png",
+          alt: "DOLCE brand overview slide",
+          caption: "DOLCE — high-fidelity, ad-free music streaming for Web & Native Android.",
+        },
+        {
+          src: "/projects/dolce/01_home.png",
+          alt: "DOLCE live Discover dashboard",
+          caption: "Live Discover dashboard with mood filters, Today's Top Hits, and Tollywood Hitlist.",
+        },
+        {
+          src: "/projects/dolce/02_search.png",
+          alt: "DOLCE live Search view",
+          caption: "Live multi-pass Search and colorful genre/language browse tiles.",
+        },
+        {
+          src: "/projects/dolce/03_library.png",
+          alt: "DOLCE live Library view",
+          caption: "Your Library with Liked Songs, Playlists, Offline Downloads, and Recently Played.",
+        },
+        {
+          src: "/projects/dolce/04_jam.png",
+          alt: "DOLCE Jam synchronized room modal",
+          caption: "DOLCE Jam — start or join a live room to listen in sync on separate earbuds.",
+        },
+        {
+          src: "/projects/dolce/05_about.png",
+          alt: "DOLCE About modal",
+          caption: "In-app About modal showcasing the ambient music player v1.0 and creator profile.",
+        },
+      ],
+    },
     links: {
       github: "https://github.com/GaneshPulikanti/DOLCE",
       live: "https://dolce-musicplayer.vercel.app",

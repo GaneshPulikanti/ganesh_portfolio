@@ -292,14 +292,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </div>
 
               {screenshots.length > 1 && (
-                <div className="mt-3 grid grid-cols-4 sm:grid-cols-7 gap-2">
+                <div className="mt-3 grid grid-cols-3 sm:flex sm:flex-nowrap gap-2">
                   {screenshots.map((shot, idx) => (
                     <button
                       key={shot.src}
                       type="button"
                       onClick={() => setSlideState({ projectId: project.id, index: idx })}
                       aria-label={`View screenshot ${idx + 1}`}
-                      className={`relative aspect-video rounded-lg overflow-hidden border transition-all cursor-pointer ${
+                      className={`relative aspect-video sm:flex-1 rounded-lg overflow-hidden border transition-all cursor-pointer ${
                         idx === activeSlide
                           ? "border-[#C43859] ring-1 ring-[#C43859]"
                           : "border-[#C43859]/20 opacity-60 hover:opacity-100"
