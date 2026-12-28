@@ -59,9 +59,9 @@ export const ProjectsSection: React.FC = () => {
     <section
       id="projects"
       ref={containerRef}
-      className="relative w-full min-h-screen bg-transparent py-32 px-6 sm:px-12 z-10 border-t border-[#C43859]/15"
+      className="relative w-full min-h-screen bg-transparent py-20 sm:py-32 px-4 sm:px-12 z-10 border-t border-[#C43859]/15"
     >
-      <div className="max-w-6xl mx-auto space-y-16">
+      <div className="max-w-6xl mx-auto space-y-10 sm:space-y-16">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-[#C43859]/15 pb-8">
           <div>

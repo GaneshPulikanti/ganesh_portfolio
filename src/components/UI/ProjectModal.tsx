@@ -133,25 +133,33 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     <div
       ref={overlayRef}
       data-lenis-prevent
-      className="fixed inset-0 z-[9990] flex items-center justify-center p-3 sm:p-6 md:p-8 bg-[#0A0406]/90 backdrop-blur-md overscroll-contain"
+      className="fixed inset-0 z-[9990] flex items-center justify-center p-2.5 sm:p-6 md:p-8 bg-[#0A0406]/90 backdrop-blur-md overscroll-contain"
       onClick={handleClose}
     >
       <div
         ref={modalRef}
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl max-h-[90dvh] sm:max-h-[85vh] flex flex-col justify-between bg-[#16080E] border border-[#C43859]/30 rounded-2xl sm:rounded-3xl p-5 sm:p-8 text-[#F5EBE6] shadow-2xl shadow-[#8B1E3F]/40 overflow-hidden"
+        className="relative w-full max-w-4xl max-h-[92dvh] sm:max-h-[85vh] flex flex-col justify-between bg-[#16080E] border border-[#C43859]/30 rounded-2xl sm:rounded-3xl p-4 sm:p-8 text-[#F5EBE6] shadow-2xl shadow-[#8B1E3F]/40 overflow-hidden"
       >
         {/* Fixed Top Header Bar */}
-        <div className="flex items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#C43859]/20 shrink-0">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-3 min-w-0 flex-1 font-code text-[10px] sm:text-xs text-[#C43859] uppercase tracking-wider sm:tracking-widest">
-            <span className="font-display text-lg text-[#F5EBE6] leading-none">{project.number}</span>
-            <span>•</span>
-            <span className="break-words">{project.category}</span>
-            <span>•</span>
-            <span>{project.year}</span>
+        <div className="flex items-start sm:items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-[#C43859]/20 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1 sm:gap-3 min-w-0 flex-1 font-code text-[10px] sm:text-xs text-[#C43859] uppercase tracking-wider sm:tracking-widest">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-display text-lg text-[#F5EBE6] leading-none">{project.number}</span>
+              <span className="text-[#B8ADA8] sm:hidden">{project.year}</span>
+              {project.status && (
+                <span className="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] bg-[#200B14] border border-[#C43859]/40 text-[#F5EBE6] whitespace-nowrap sm:hidden">
+                  {project.status}
+                </span>
+              )}
+            </div>
+            <span className="hidden sm:inline">•</span>
+            <span className="break-words leading-snug">{project.category}</span>
+            <span className="hidden sm:inline">•</span>
+            <span className="hidden sm:inline">{project.year}</span>
             {project.status && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] bg-[#200B14] border border-[#C43859]/40 text-[#F5EBE6]">
+              <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] bg-[#200B14] border border-[#C43859]/40 text-[#F5EBE6] whitespace-nowrap">
                 {project.status}
               </span>
             )}
@@ -160,10 +168,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           <button
             onClick={handleClose}
             data-magnetic
-            className="p-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-all border border-[#F5EBE6]/30 shadow-lg shadow-[#8B1E3F]/40 shrink-0 cursor-pointer"
+            className="p-2 sm:p-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-all border border-[#F5EBE6]/30 shadow-lg shadow-[#8B1E3F]/40 shrink-0 cursor-pointer"
             aria-label="Close modal"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
 
@@ -171,14 +179,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         <div
           ref={contentRef}
           data-lenis-prevent
-          className="flex-1 overflow-y-auto overscroll-contain py-4 space-y-6 pr-2"
+          className="flex-1 overflow-y-auto overscroll-contain py-3.5 sm:py-4 space-y-5 sm:space-y-6 pr-1 sm:pr-2"
         >
           {/* Title & Subtitle */}
           <div>
-            <h2 className="font-display text-3xl sm:text-5xl text-[#F5EBE6] mb-1 font-light">
+            <h2 className="font-display text-2xl sm:text-5xl text-[#F5EBE6] mb-1 font-light leading-tight">
               {project.title}
             </h2>
-            <p className="font-sans text-base sm:text-lg text-[#C43859] font-medium">
+            <p className="font-sans text-sm sm:text-lg text-[#C43859] font-medium leading-snug">
               {project.subtitle}
             </p>
           </div>
@@ -228,14 +236,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </div>
 
               {screenshots.length > 1 && (
-                <div className="mt-3 grid grid-cols-3 sm:flex sm:flex-nowrap gap-2">
+                <div className="mt-2.5 flex overflow-x-auto sm:overflow-visible gap-2 pb-1 sm:pb-0 snap-x snap-mandatory no-scrollbar">
                   {screenshots.map((shot, idx) => (
                     <button
                       key={shot.src}
                       type="button"
                       onClick={() => setSlideState({ projectId: project.id, index: idx })}
                       aria-label={`View screenshot ${idx + 1}`}
-                      className={`relative aspect-video sm:flex-1 rounded-lg overflow-hidden border transition-all cursor-pointer ${
+                      className={`relative aspect-video w-[88px] shrink-0 snap-start sm:w-auto sm:shrink sm:flex-1 rounded-lg overflow-hidden border transition-all cursor-pointer ${
                         idx === activeSlide
                           ? "border-[#C43859] ring-1 ring-[#C43859]"
                           : "border-[#C43859]/20 opacity-60 hover:opacity-100"
@@ -363,85 +371,82 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
 
         {/* Fixed Always-Visible Bottom Actions Bar */}
-        <div className="pt-4 border-t border-[#C43859]/20 shrink-0 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 sm:justify-between bg-[#16080E]">
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            {project.links.macDmgUrl && (
-              <a
-                href={project.links.macDmgUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-magnetic
-                className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
-              >
-                <Laptop className="w-4 h-4 shrink-0" />
-                <span>MAC (.DMG)</span>
-              </a>
-            )}
-            {project.links.androidApkUrl && (
-              <a
-                href={project.links.androidApkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-magnetic
-                className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
-              >
-                <Smartphone className="w-4 h-4 shrink-0" />
-                <span>ANDROID (.APK)</span>
-              </a>
-            )}
-            {project.links.apkUrl && (
-              <a
-                href={project.links.apkUrl}
-                download
-                data-magnetic
-                className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
-              >
-                <Download className="w-4 h-4 shrink-0" />
-                <span>DOWNLOAD APK</span>
-              </a>
-            )}
-            {project.links.github && (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-magnetic
-                className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#200B14] border border-[#C43859]/40 text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-medium whitespace-nowrap"
-              >
-                <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                </svg>
-                <span>GITHUB REPO</span>
-              </a>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            {project.links.release && (
-              <a
-                href={project.links.release}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-magnetic
-                className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#200B14] border border-[#C43859]/40 text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-semibold whitespace-nowrap"
-              >
-                <Tag className="w-4 h-4 shrink-0" />
-                <span>RELEASE PAGE</span>
-              </a>
-            )}
-            {project.links.live && (
-              <a
-                href={project.links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-magnetic
-                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
-              >
-                <span>VISIT SITE</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
-            )}
-          </div>
+        <div className="pt-3 sm:pt-4 border-t border-[#C43859]/20 shrink-0 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 sm:gap-3 sm:justify-between bg-[#16080E]">
+          {project.links.macDmgUrl && (
+            <a
+              href={project.links.macDmgUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+              className="justify-center inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-[11px] sm:text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
+            >
+              <Laptop className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>MAC (.DMG)</span>
+            </a>
+          )}
+          {project.links.androidApkUrl && (
+            <a
+              href={project.links.androidApkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+              className="justify-center inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-[11px] sm:text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
+            >
+              <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>ANDROID (.APK)</span>
+            </a>
+          )}
+          {project.links.apkUrl && (
+            <a
+              href={project.links.apkUrl}
+              download
+              data-magnetic
+              className="justify-center inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-[11px] sm:text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
+            >
+              <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>DOWNLOAD APK</span>
+            </a>
+          )}
+          {project.links.github && (
+            <a
+              href={project.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+              className="justify-center inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-full bg-[#200B14] border border-[#C43859]/40 text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-[11px] sm:text-xs tracking-wider uppercase font-medium whitespace-nowrap"
+            >
+              <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              <span>GITHUB REPO</span>
+            </a>
+          )}
+          {project.links.release && (
+            <a
+              href={project.links.release}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+              className="justify-center inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-full bg-[#200B14] border border-[#C43859]/40 text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-[11px] sm:text-xs tracking-wider uppercase font-semibold whitespace-nowrap"
+            >
+              <Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>RELEASE PAGE</span>
+            </a>
+          )}
+          {project.links.live && (
+            <a
+              href={project.links.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+              className={`${
+                project.links.apkUrl ? "col-span-2" : ""
+              } sm:col-span-1 sm:ml-auto justify-center inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-[11px] sm:text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap`}
+            >
+              <span>VISIT SITE</span>
+              <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            </a>
+          )}
         </div>
       </div>
     </div>,
