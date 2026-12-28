@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Project } from "@/data/projects";
-import { ArrowUpRight, CheckCircle2, Download } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Download, Laptop, Smartphone } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;
@@ -10,6 +11,8 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
+  const previewImage = project.media?.poster ?? project.media?.screenshots?.[0]?.src;
+
   return (
     <div
       data-cursor-view
@@ -20,26 +23,52 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#8B1E3F]/10 rounded-full blur-3xl pointer-events-none group-hover:bg-[#C43859]/20 transition-all duration-700" />
 
       {/* Top Header Grid */}
-      <div className="flex items-center justify-between font-code text-xs text-[#C43859] tracking-widest uppercase mb-6 relative z-10">
+      <div className="flex flex-wrap items-center justify-between gap-2 font-code text-xs text-[#C43859] tracking-widest uppercase mb-6 relative z-10">
         <span className="text-xl font-display text-[#F5EBE6]">{project.number}</span>
         <span>{project.category}</span>
-        <span>{project.year}</span>
+        <div className="flex items-center gap-3">
+          {project.status && (
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] bg-[#200B14] border border-[#C43859]/40 text-[#F5EBE6]">
+              {project.status}
+            </span>
+          )}
+          <span>{project.year}</span>
+        </div>
       </div>
 
-      {/* Title & Subtitle */}
-      <div className="relative z-10 space-y-2 mb-6">
-        <h3 className="font-display text-4xl sm:text-6xl md:text-7xl text-[#F5EBE6] font-light group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#F5EBE6] group-hover:to-[#C43859] transition-all duration-300">
-          {project.title}
-        </h3>
-        <p className="font-sans text-base sm:text-lg text-[#C43859] font-medium">
-          {project.subtitle}
-        </p>
-      </div>
+      {/* Main Content + Optional Preview Thumbnail */}
+      <div className={`relative z-10 mb-8 ${previewImage ? "grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" : ""}`}>
+        <div className={previewImage ? "lg:col-span-7" : ""}>
+          {/* Title & Subtitle */}
+          <div className="space-y-2 mb-6">
+            <h3 className="font-display text-4xl sm:text-6xl md:text-7xl text-[#F5EBE6] font-light group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#F5EBE6] group-hover:to-[#C43859] transition-all duration-300">
+              {project.title}
+            </h3>
+            <p className="font-sans text-base sm:text-lg text-[#C43859] font-medium">
+              {project.subtitle}
+            </p>
+          </div>
 
-      {/* Description */}
-      <p className="font-sans text-base text-[#B8ADA8] font-light leading-relaxed mb-8 max-w-3xl relative z-10">
-        {project.description}
-      </p>
+          {/* Description */}
+          <p className="font-sans text-base text-[#B8ADA8] font-light leading-relaxed max-w-3xl">
+            {project.description}
+          </p>
+        </div>
+
+        {previewImage && (
+          <div className="lg:col-span-5">
+            <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-[#C43859]/25 bg-[#0A0406] shadow-xl shadow-[#8B1E3F]/20">
+              <Image
+                src={previewImage}
+                alt={`${project.title} preview`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 420px"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 relative z-10">
@@ -68,6 +97,32 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          {project.links.macDmgUrl && (
+            <a
+              href={project.links.macDmgUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              data-magnetic
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-all duration-300 font-code text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/30"
+            >
+              <Laptop className="w-4 h-4" />
+              <span>MAC (.DMG)</span>
+            </a>
+          )}
+          {project.links.androidApkUrl && (
+            <a
+              href={project.links.androidApkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              data-magnetic
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#200B14] border border-[#C43859]/40 text-[#F5EBE6] hover:bg-[#8B1E3F] transition-all duration-300 font-code text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/20"
+            >
+              <Smartphone className="w-4 h-4" />
+              <span>ANDROID (.APK)</span>
+            </a>
+          )}
           {project.links.apkUrl && (
             <a
               href={project.links.apkUrl}

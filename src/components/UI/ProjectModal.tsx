@@ -1,9 +1,21 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import { Project } from "@/data/projects";
-import { X, ExternalLink, CheckCircle2, Download } from "lucide-react";
+import {
+  X,
+  ExternalLink,
+  CheckCircle2,
+  Download,
+  ChevronLeft,
+  ChevronRight,
+  Laptop,
+  Smartphone,
+  ShieldAlert,
+  Tag,
+} from "lucide-react";
 import { gsap } from "gsap";
 import { stopLenis, startLenis } from "@/hooks/useLenis";
 
@@ -12,10 +24,30 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
+function renderNoteWithInlineCode(text: string) {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, idx) =>
+    part.startsWith("`") && part.endsWith("`") ? (
+      <code
+        key={idx}
+        className="px-1.5 py-0.5 rounded bg-[#0A0406] border border-[#C43859]/30 font-code text-[11px] text-[#F5EBE6]"
+      >
+        {part.slice(1, -1)}
+      </code>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
+}
+
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   const overlayRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const [slideState, setSlideState] = useState<{ projectId: string; index: number }>({
+    projectId: "",
+    index: 0,
+  });
 
   useEffect(() => {
     if (!project) return;
@@ -64,6 +96,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
   if (!project || typeof document === "undefined") return null;
 
+  const screenshots = project.media?.screenshots ?? [];
+  const activeSlide = slideState.projectId === project.id ? slideState.index : 0;
+  const currentScreenshot = screenshots[activeSlide] ?? screenshots[0];
+
   const handleClose = () => {
     gsap.to(modalRef.current, {
       y: 20,
@@ -76,6 +112,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
       duration: 0.3,
       ease: "power2.in",
       onComplete: onClose,
+    });
+  };
+
+  const handlePrevSlide = () => {
+    setSlideState({
+      projectId: project.id,
+      index: (activeSlide - 1 + screenshots.length) % screenshots.length,
+    });
+  };
+
+  const handleNextSlide = () => {
+    setSlideState({
+      projectId: project.id,
+      index: (activeSlide + 1) % screenshots.length,
     });
   };
 
@@ -100,6 +150,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <span className="break-words">{project.category}</span>
             <span>•</span>
             <span>{project.year}</span>
+            {project.status && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] bg-[#200B14] border border-[#C43859]/40 text-[#F5EBE6]">
+                {project.status}
+              </span>
+            )}
           </div>
 
           <button
@@ -116,7 +171,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         <div
           ref={contentRef}
           data-lenis-prevent
-          className="flex-1 overflow-y-auto overscroll-contain py-4 space-y-6 pr-2 no-scrollbar"
+          className="flex-1 overflow-y-auto overscroll-contain py-4 space-y-6 pr-1 sm:pr-2 no-scrollbar"
         >
           {/* Title & Subtitle */}
           <div>
@@ -127,6 +182,25 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               {project.subtitle}
             </p>
           </div>
+
+          {/* Demo Video */}
+          {project.media?.demoVideo && (
+            <div>
+              <h3 className="font-code text-xs uppercase tracking-widest text-[#B8ADA8] mb-3">
+                LAUNCH DEMO VIDEO
+              </h3>
+              <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-[#C43859]/25 bg-[#0A0406]">
+                <video
+                  src={project.media.demoVideo}
+                  poster={project.media.poster}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-contain bg-[#0A0406]"
+                />
+              </div>
+            </div>
+          )}
 
           {/* Description */}
           <div className="text-sm sm:text-base text-[#B8ADA8] leading-relaxed border-b border-[#C43859]/15 pb-6 font-light">
@@ -153,6 +227,123 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
           </div>
 
+          {/* Feature Highlights */}
+          {project.highlights && project.highlights.length > 0 && (
+            <div>
+              <h3 className="font-code text-xs uppercase tracking-widest text-[#B8ADA8] mb-3">
+                KEY HIGHLIGHTS
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {project.highlights.map((item, i) => (
+                  <div
+                    key={i}
+                    className="p-3.5 rounded-xl bg-[#200B14]/70 border border-[#C43859]/15 flex items-start gap-2.5 text-xs sm:text-sm text-[#F5EBE6]/90 font-light leading-relaxed"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#C43859] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Screenshots Gallery */}
+          {currentScreenshot && (
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h3 className="font-code text-xs uppercase tracking-widest text-[#B8ADA8]">
+                  INTERFACE GALLERY ({activeSlide + 1}/{screenshots.length})
+                </h3>
+                {screenshots.length > 1 && (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handlePrevSlide}
+                      aria-label="Previous screenshot"
+                      className="p-1.5 rounded-full bg-[#200B14] border border-[#C43859]/30 text-[#F5EBE6] hover:bg-[#C43859] transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextSlide}
+                      aria-label="Next screenshot"
+                      className="p-1.5 rounded-full bg-[#200B14] border border-[#C43859]/30 text-[#F5EBE6] hover:bg-[#C43859] transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="rounded-2xl overflow-hidden border border-[#C43859]/25 bg-[#0A0406]">
+                <div className="relative aspect-video w-full">
+                  <Image
+                    src={currentScreenshot.src}
+                    alt={currentScreenshot.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 820px"
+                    className="object-cover"
+                  />
+                </div>
+                <p className="px-4 py-2.5 text-xs text-[#B8ADA8] bg-[#200B14]/80 border-t border-[#C43859]/15 font-light">
+                  {currentScreenshot.caption}
+                </p>
+              </div>
+
+              {screenshots.length > 1 && (
+                <div className="mt-3 grid grid-cols-4 sm:grid-cols-7 gap-2">
+                  {screenshots.map((shot, idx) => (
+                    <button
+                      key={shot.src}
+                      type="button"
+                      onClick={() => setSlideState({ projectId: project.id, index: idx })}
+                      aria-label={`View screenshot ${idx + 1}`}
+                      className={`relative aspect-video rounded-lg overflow-hidden border transition-all cursor-pointer ${
+                        idx === activeSlide
+                          ? "border-[#C43859] ring-1 ring-[#C43859]"
+                          : "border-[#C43859]/20 opacity-60 hover:opacity-100"
+                      }`}
+                    >
+                      <Image
+                        src={shot.src}
+                        alt={shot.alt}
+                        fill
+                        sizes="120px"
+                        className="object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Install Notes */}
+          {project.installNotes && project.installNotes.length > 0 && (
+            <div>
+              <h3 className="font-code text-xs uppercase tracking-widest text-[#B8ADA8] mb-3 flex items-center gap-2">
+                <ShieldAlert className="w-3.5 h-3.5 text-[#C43859]" />
+                <span>INSTALL NOTES</span>
+              </h3>
+              <div className="space-y-2.5">
+                {project.installNotes.map((note, i) => (
+                  <div
+                    key={i}
+                    className="p-3.5 rounded-xl bg-[#200B14] border border-[#C43859]/20 space-y-1"
+                  >
+                    <div className="font-code text-[11px] uppercase tracking-wider text-[#C43859] font-semibold">
+                      {note.platform}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#B8ADA8] leading-relaxed font-light">
+                      {renderNoteWithInlineCode(note.note)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Tech Stack */}
           <div>
             <h3 className="font-code text-xs uppercase tracking-widest text-[#B8ADA8] mb-3">
@@ -174,6 +365,30 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         {/* Fixed Always-Visible Bottom Actions Bar */}
         <div className="pt-4 border-t border-[#C43859]/20 shrink-0 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 sm:justify-between bg-[#16080E]">
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            {project.links.macDmgUrl && (
+              <a
+                href={project.links.macDmgUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+                className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
+              >
+                <Laptop className="w-4 h-4 shrink-0" />
+                <span>MAC (.DMG)</span>
+              </a>
+            )}
+            {project.links.androidApkUrl && (
+              <a
+                href={project.links.androidApkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+                className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
+              >
+                <Smartphone className="w-4 h-4 shrink-0" />
+                <span>ANDROID (.APK)</span>
+              </a>
+            )}
             {project.links.apkUrl && (
               <a
                 href={project.links.apkUrl}
@@ -201,18 +416,32 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             )}
           </div>
 
-          {project.links.live && (
-            <a
-              href={project.links.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-magnetic
-              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
-            >
-              <span>VISIT SITE</span>
-              <ExternalLink className="w-4 h-4 shrink-0" />
-            </a>
-          )}
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            {project.links.release && (
+              <a
+                href={project.links.release}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+                className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#200B14] border border-[#C43859]/40 text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-semibold whitespace-nowrap"
+              >
+                <Tag className="w-4 h-4 shrink-0" />
+                <span>RELEASE PAGE</span>
+              </a>
+            )}
+            {project.links.live && (
+              <a
+                href={project.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-xs tracking-wider uppercase font-semibold shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
+              >
+                <span>VISIT SITE</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>,
