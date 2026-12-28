@@ -171,7 +171,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         <div
           ref={contentRef}
           data-lenis-prevent
-          className="flex-1 overflow-y-auto overscroll-contain py-4 space-y-6 pr-1 sm:pr-2 no-scrollbar"
+          className="flex-1 overflow-y-auto overscroll-contain py-4 space-y-6 pr-2"
         >
           {/* Title & Subtitle */}
           <div>
@@ -182,6 +182,78 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               {project.subtitle}
             </p>
           </div>
+
+          {/* Screenshots Gallery (Shown immediately above the fold) */}
+          {currentScreenshot && (
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h3 className="font-code text-xs uppercase tracking-widest text-[#B8ADA8]">
+                  INTERFACE GALLERY ({activeSlide + 1}/{screenshots.length})
+                </h3>
+                {screenshots.length > 1 && (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handlePrevSlide}
+                      aria-label="Previous screenshot"
+                      className="p-1.5 rounded-full bg-[#200B14] border border-[#C43859]/30 text-[#F5EBE6] hover:bg-[#C43859] transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextSlide}
+                      aria-label="Next screenshot"
+                      className="p-1.5 rounded-full bg-[#200B14] border border-[#C43859]/30 text-[#F5EBE6] hover:bg-[#C43859] transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="rounded-2xl overflow-hidden border border-[#C43859]/25 bg-[#0A0406]">
+                <div className="relative aspect-video w-full max-w-xl mx-auto bg-[#0A0406]">
+                  <Image
+                    src={currentScreenshot.src}
+                    alt={currentScreenshot.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 576px"
+                    className="object-contain"
+                  />
+                </div>
+                <p className="px-4 py-2 text-xs text-[#B8ADA8] bg-[#200B14]/80 border-t border-[#C43859]/15 font-light text-center">
+                  {currentScreenshot.caption}
+                </p>
+              </div>
+
+              {screenshots.length > 1 && (
+                <div className="mt-3 grid grid-cols-3 sm:flex sm:flex-nowrap gap-2">
+                  {screenshots.map((shot, idx) => (
+                    <button
+                      key={shot.src}
+                      type="button"
+                      onClick={() => setSlideState({ projectId: project.id, index: idx })}
+                      aria-label={`View screenshot ${idx + 1}`}
+                      className={`relative aspect-video sm:flex-1 rounded-lg overflow-hidden border transition-all cursor-pointer ${
+                        idx === activeSlide
+                          ? "border-[#C43859] ring-1 ring-[#C43859]"
+                          : "border-[#C43859]/20 opacity-60 hover:opacity-100"
+                      }`}
+                    >
+                      <Image
+                        src={shot.src}
+                        alt={shot.alt}
+                        fill
+                        sizes="120px"
+                        className="object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Demo Video */}
           {project.media?.demoVideo && (
@@ -244,78 +316,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   </div>
                 ))}
               </div>
-            </div>
-          )}
-
-          {/* Screenshots Gallery */}
-          {currentScreenshot && (
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <h3 className="font-code text-xs uppercase tracking-widest text-[#B8ADA8]">
-                  INTERFACE GALLERY ({activeSlide + 1}/{screenshots.length})
-                </h3>
-                {screenshots.length > 1 && (
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handlePrevSlide}
-                      aria-label="Previous screenshot"
-                      className="p-1.5 rounded-full bg-[#200B14] border border-[#C43859]/30 text-[#F5EBE6] hover:bg-[#C43859] transition-colors cursor-pointer"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleNextSlide}
-                      aria-label="Next screenshot"
-                      className="p-1.5 rounded-full bg-[#200B14] border border-[#C43859]/30 text-[#F5EBE6] hover:bg-[#C43859] transition-colors cursor-pointer"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              <div className="rounded-2xl overflow-hidden border border-[#C43859]/25 bg-[#0A0406]">
-                <div className="relative aspect-video w-full">
-                  <Image
-                    src={currentScreenshot.src}
-                    alt={currentScreenshot.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 820px"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="px-4 py-2.5 text-xs text-[#B8ADA8] bg-[#200B14]/80 border-t border-[#C43859]/15 font-light">
-                  {currentScreenshot.caption}
-                </p>
-              </div>
-
-              {screenshots.length > 1 && (
-                <div className="mt-3 grid grid-cols-3 sm:flex sm:flex-nowrap gap-2">
-                  {screenshots.map((shot, idx) => (
-                    <button
-                      key={shot.src}
-                      type="button"
-                      onClick={() => setSlideState({ projectId: project.id, index: idx })}
-                      aria-label={`View screenshot ${idx + 1}`}
-                      className={`relative aspect-video sm:flex-1 rounded-lg overflow-hidden border transition-all cursor-pointer ${
-                        idx === activeSlide
-                          ? "border-[#C43859] ring-1 ring-[#C43859]"
-                          : "border-[#C43859]/20 opacity-60 hover:opacity-100"
-                      }`}
-                    >
-                      <Image
-                        src={shot.src}
-                        alt={shot.alt}
-                        fill
-                        sizes="120px"
-                        className="object-cover"
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
             </div>
           )}
 

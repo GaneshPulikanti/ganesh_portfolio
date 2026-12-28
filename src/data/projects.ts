@@ -287,13 +287,58 @@ export const PROJECTS: Project[] = [
     subtitle: "AI Agricultural Assistant & Crop Disease Support",
     category: "COMPUTER VISION / AGRI-TECH",
     year: "2024",
+    status: "Live Web App",
     role: "Full-Stack AI Developer",
     description:
-      "An AI-powered agricultural decision-support platform for crop guidance, weather micro-climate telemetry, MobileNet leaf-scan disease diagnosis, and farmer voice support.",
+      "An AI-powered agricultural decision-support platform featuring live weather alerts, Pan-India APMC mandi market rates, AI leaf-scan crop diagnostics, government schemes, and Kisan Sahayak farming chat.",
     longDescription:
-      "Built for low-bandwidth rural conditions, Smart Kisan Mitra combines lightweight MobileNet models for offline leaf-scan disease identification with live satellite micro-climate telemetry. It translates complex agronomical insights into 8 local languages using voice synthesis.",
-    techStack: ["TensorFlow Lite", "Python", "FastAPI", "OpenCV", "React", "PostgreSQL"],
+      "Built for accessible rural decision-making with a dark, high-contrast interface and offline weather fallback. Smart Kisan Mitra unifies live climate & irrigation advisories, APMC mandi price search across states and districts, AI Crop Diagnostic Laboratory leaf uploads, government scheme guidance, community discussions, farm expense logs, and the Kisan Sahayak AI assistant.",
+    techStack: ["Flask", "Python", "MongoDB", "SQLite", "HTML/CSS/JS", "Gunicorn", "REST APIs"],
     metrics: ["15,000+ Farmers Onboarded", "94.8% Disease Detection Accuracy", "National Hackathon Winner"],
+    highlights: [
+      "Live Climate Intelligence with 3-day regional forecast, offline mode fallback & smart irrigation alerts",
+      "Pan-India Mandi Price Feed searchable by crop, fruit, vegetable, state, or APMC market name",
+      "AI Crop Diagnostic Laboratory supporting drag-and-drop leaf image uploads (PNG/JPG/JPEG)",
+      "Kisan Sahayak AI Assistant with quick prompts for fertilizers, KCC rules & crop disease remedies",
+      "Dedicated sections for Government Schemes, Community support & personal Farm Logs",
+      "Lightweight Flask + Gunicorn backend deployed cleanly on Vercel with MongoDB & SQLite persistence",
+    ],
+    installNotes: [
+      {
+        platform: "Web App (Instant)",
+        note: "Open smart-kisan-mitra-wine.vercel.app directly in any desktop or mobile browser — no install required.",
+      },
+    ],
+    media: {
+      poster: "/projects/smart-kisan-mitra/01_live.png",
+      screenshots: [
+        {
+          src: "/projects/smart-kisan-mitra/01_live.png",
+          alt: "Smart Kisan Mitra live Home dashboard",
+          caption: "Dynamic Farm Intelligence home dashboard with smart irrigation advisories and quick navigation.",
+        },
+        {
+          src: "/projects/smart-kisan-mitra/02_weather.png",
+          alt: "Smart Kisan Mitra Live Climate Intelligence",
+          caption: "Live Climate Intelligence with 3-day regional forecast, offline mode, and rainfall irrigation alert.",
+        },
+        {
+          src: "/projects/smart-kisan-mitra/03_mandi.png",
+          alt: "Smart Kisan Mitra Pan-India Mandi Price Feed",
+          caption: "Pan-India APMC Mandi price feed searchable by crop, state, or market name.",
+        },
+        {
+          src: "/projects/smart-kisan-mitra/04_doctor.png",
+          alt: "Smart Kisan Mitra AI Crop Diagnostic Laboratory",
+          caption: "AI Crop Diagnostic Laboratory for uploading leaf photos and checking crop health.",
+        },
+        {
+          src: "/projects/smart-kisan-mitra/05_assistant.png",
+          alt: "Smart Kisan Mitra Kisan Sahayak AI Assistant",
+          caption: "Kisan Sahayak AI Assistant with quick agricultural prompts and live advisory chat.",
+        },
+      ],
+    },
     links: {
       github: "https://github.com/GaneshPulikanti/Smart-Kisan-Mitra",
       live: "https://smart-kisan-mitra-wine.vercel.app/",
@@ -304,16 +349,60 @@ export const PROJECTS: Project[] = [
     id: "recipe-gpt",
     number: "05",
     title: "RECIPE GPT",
-    subtitle: "Generative AI Culinary & Nutrition Intelligence",
+    subtitle: "RAG-Powered AI Culinary & Recipe Assistant",
     category: "GENERATIVE AI / FULL-STACK",
     year: "2024",
+    status: "Live Web App",
     role: "Lead AI Developer & Backend Architect",
     description:
-      "An intelligent culinary platform that transforms available kitchen ingredients into personalized gourmet recipes with real-time macro-nutrition analysis and step-by-step voice guidance.",
+      "A domain-focused AI food assistant powered by LangChain, Groq LLM, Hugging Face sentence-transformer embeddings, and FAISS vector search over a curated recipe dataset.",
     longDescription:
-      "RECIPE GPT uses fine-tuned LLM prompts and computer vision ingredient scanning to eliminate food waste. Features automated meal planning, caloric macro-breakdowns, dietary constraint filtering, and interactive voice cooking assistance.",
-    techStack: ["OpenAI GPT-4", "FastAPI", "React", "Python", "Tailwind CSS", "PostgreSQL"],
+      "RECIPE GPT uses Retrieval-Augmented Generation (RAG) to answer food and recipe queries strictly grounded in its indexed culinary dataset. Built with a warm, editorial React/Vite frontend on Vercel and a Dockerized FastAPI backend featuring persistent chat history, conversation memory management, and fast Groq inference.",
+    techStack: ["React", "Vite", "FastAPI", "LangChain", "Groq LLM", "FAISS", "Hugging Face", "Docker"],
     metrics: ["500+ Daily Custom Recipes", "Zero Food Waste Focus", "Sub-1s Recipe Generation"],
+    highlights: [
+      "Strict food & recipe-scoped Retrieval-Augmented Generation (RAG) powered by LangChain & FAISS",
+      "Hugging Face sentence-transformers embeddings indexed over curated Dataset.csv recipes",
+      "Ultra-fast recipe, ingredient-swap & cooking-step synthesis via Groq LLM inference",
+      "Persistent chat history sidebar with endpoints to list, load, delete, or clear conversations",
+      "Clean, warm editorial React/Vite web interface deployed on Vercel",
+      "Dockerized FastAPI backend ready for Hugging Face Spaces hosting",
+    ],
+    installNotes: [
+      {
+        platform: "Web App (Instant)",
+        note: "Try it directly in your browser at recipe-gpt-frontend.vercel.app — no sign-up required.",
+      },
+      {
+        platform: "Backend (Self-Host / HF Spaces)",
+        note: "Dockerized FastAPI API requiring `GROQ_API_KEY` environment variable to serve `/api/chat` and history routes.",
+      },
+    ],
+    media: {
+      poster: "/projects/recipe-gpt/01_live.png",
+      screenshots: [
+        {
+          src: "/projects/recipe-gpt/01_live.png",
+          alt: "Recipe GPT live landing hero screenshot",
+          caption: "Live editorial hero interface on recipe-gpt-frontend.vercel.app with instant culinary prompt bar.",
+        },
+        {
+          src: "/projects/recipe-gpt/02_menu.png",
+          alt: "Recipe GPT live sidebar drawer screenshot",
+          caption: "Collapsible chat history drawer with New Chat and Recent Chats management.",
+        },
+        {
+          src: "/projects/recipe-gpt/03_rag.png",
+          alt: "Recipe GPT RAG architecture showcase",
+          caption: "Architecture showcase of the LangChain, Hugging Face embeddings, FAISS & Groq RAG pipeline.",
+        },
+        {
+          src: "/projects/recipe-gpt/04_api.png",
+          alt: "Recipe GPT FastAPI backend endpoints showcase",
+          caption: "Architecture showcase of the Dockerized FastAPI endpoints powering chat and history.",
+        },
+      ],
+    },
     links: {
       github: "https://github.com/GaneshPulikanti/Recipe",
       live: "https://recipe-gpt-frontend.vercel.app",
