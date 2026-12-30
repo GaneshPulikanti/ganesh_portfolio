@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Local-first, zero-cloud Android ↔ macOS bridge built from scratch",
     category: "DESKTOP & MOBILE / SYSTEMS ENGINEERING",
     year: "2026",
-    status: "v0.1.5 • Live Release",
+    status: "v0.1.6 • Live Release",
     role: "Lead Systems Architect & Full-Stack Engineer",
     description:
       "A local-first, zero-cloud Android ↔ macOS bridge (~18,200 LOC) with instant QR/pair-code onboarding, live H.264 screen mirroring, SMS/OTP/calls/notifications, LAN file streaming, and automatic AES-256-GCM relay failover.",
@@ -129,9 +129,9 @@ export const PROJECTS: Project[] = [
     },
     links: {
       github: "https://github.com/GaneshPulikanti/DroidLink",
-      release: "https://github.com/GaneshPulikanti/DroidLink/releases/tag/v0.1.5",
-      macDmgUrl: "https://github.com/GaneshPulikanti/DroidLink/releases/download/v0.1.5/DroidLink-0.1.0-arm64.dmg",
-      androidApkUrl: "https://github.com/GaneshPulikanti/DroidLink/releases/download/v0.1.5/DroidLink-0.1.5.apk",
+      release: "https://github.com/GaneshPulikanti/DroidLink/releases/latest",
+      macDmgUrl: "https://github.com/GaneshPulikanti/DroidLink/releases/download/v0.1.6/DroidLink-0.1.0-arm64.dmg",
+      androidApkUrl: "https://github.com/GaneshPulikanti/DroidLink/releases/download/v0.1.6/DroidLink-0.1.6.apk",
     },
     accentColor: "#C43859",
   },
