@@ -138,7 +138,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) =
           {project.links.apkUrl && (
             <a
               href={project.links.apkUrl}
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               data-magnetic
               className="flex-1 sm:flex-none justify-center inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-5 py-1.5 sm:py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-all duration-300 font-code text-[9.5px] sm:text-xs tracking-wider uppercase font-semibold shadow-md sm:shadow-lg shadow-[#8B1E3F]/30 whitespace-nowrap"

@@ -99,6 +99,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
   const screenshots = project.media?.screenshots ?? [];
   const activeSlide = slideState.projectId === project.id ? slideState.index : 0;
   const currentScreenshot = screenshots[activeSlide] ?? screenshots[0];
+  const footerButtonCount = [
+    project.links.macDmgUrl,
+    project.links.androidApkUrl,
+    project.links.apkUrl,
+    project.links.github,
+    project.links.release,
+    project.links.live,
+  ].filter(Boolean).length;
 
   const handleClose = () => {
     gsap.to(modalRef.current, {
@@ -373,9 +381,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         {/* Fixed Always-Visible Bottom Actions Bar */}
         <div
           className={`pt-2.5 sm:pt-4 border-t border-[#C43859]/20 shrink-0 ${
-            project.links.macDmgUrl && project.links.androidApkUrl
-              ? "grid grid-cols-2"
-              : "flex flex-nowrap"
+            footerButtonCount >= 4 ? "grid grid-cols-2" : "flex flex-nowrap"
           } sm:flex sm:flex-wrap sm:items-center gap-1.5 sm:gap-3 sm:justify-between bg-[#16080E]`}
         >
           {project.links.macDmgUrl && (
@@ -405,7 +411,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {project.links.apkUrl && (
             <a
               href={project.links.apkUrl}
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               data-magnetic
               className="flex-1 sm:flex-none justify-center inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-5 py-1.5 sm:py-2.5 rounded-full bg-[#C43859] text-[#F5EBE6] hover:bg-[#8B1E3F] transition-colors font-code text-[9.5px] sm:text-xs tracking-wider uppercase font-semibold shadow-md sm:shadow-lg shadow-[#8B1E3F]/40 whitespace-nowrap"
             >

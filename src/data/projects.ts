@@ -142,7 +142,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Empathetic AI Companion with Voice Mode, Vision & RAG Memory",
     category: "ARTIFICIAL INTELLIGENCE / NLP & VOICE",
     year: "2024",
-    status: "Web & Android APK",
+    status: "v1.0.0 • Live Release",
     role: "Lead AI Engineer & System Architect",
     description:
       "A multimodal AI companion built with FastAPI, React 18, Groq LLM multi-model failover, ChromaDB RAG vector search, and Capacitor Android native voice recording.",
@@ -200,8 +200,9 @@ export const PROJECTS: Project[] = [
     },
     links: {
       github: "https://github.com/GaneshPulikanti/Maya-",
+      release: "https://github.com/GaneshPulikanti/Maya-AI-Companion/releases/tag/v1.0.0",
       live: "https://maya-companian.vercel.app",
-      apkUrl: "/apks/maya-ai-release.apk",
+      apkUrl: "https://github.com/GaneshPulikanti/Maya-AI-Companion/releases/download/v1.0.0/app-release.apk",
     },
     accentColor: "#C43859",
   },
@@ -212,7 +213,7 @@ export const PROJECTS: Project[] = [
     subtitle: "High-Performance Music Streaming & Native Android Application",
     category: "MOBILE & WEB / AUDIO ENGINEERING",
     year: "2024",
-    status: "v1.0.5 • Live Release",
+    status: "v1.0.6 • Live Release",
     role: "Mobile Architect & UI/UX Specialist",
     description:
       "A modern music streaming application built with React 18, Vite, Tailwind CSS, Zustand, Dexie IndexedDB, real-time DOLCE Jam rooms, and Capacitor 6 Native Android playback.",
@@ -275,8 +276,9 @@ export const PROJECTS: Project[] = [
     },
     links: {
       github: "https://github.com/GaneshPulikanti/DOLCE",
+      release: "https://github.com/GaneshPulikanti/DOLCE/releases/tag/v1.0.6",
       live: "https://dolce-musicplayer.vercel.app",
-      apkUrl: "/apks/dolce-v1.0.5-release.apk",
+      apkUrl: "https://github.com/GaneshPulikanti/DOLCE/releases/download/v1.0.6/DOLCE-v1.0.6-Release.apk",
     },
     accentColor: "#6B1930",
   },
