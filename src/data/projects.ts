@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
     subtitle: "Local-first, zero-cloud Android ↔ macOS bridge built from scratch",
     category: "DESKTOP & MOBILE / SYSTEMS ENGINEERING",
     year: "2026",
-    status: "v0.1.6 • Live Release",
+    status: "v0.1.8 • Live Release",
     role: "Lead Systems Architect & Full-Stack Engineer",
     description:
       "A local-first, zero-cloud Android ↔ macOS bridge (~18,200 LOC) with instant QR/pair-code onboarding, live H.264 screen mirroring, SMS/OTP/calls/notifications, LAN file streaming, and automatic AES-256-GCM relay failover.",
@@ -69,10 +69,10 @@ export const PROJECTS: Project[] = [
     ],
     metrics: ["~18,200 LOC Full-Stack", "~220 MB Mac / ~92 MB Android", "<0.1% Idle Battery"],
     highlights: [
-      "Instant pairing via QR code or 6-digit Pair Code (works on Wi-Fi or mobile data)",
+      "First-attempt QR code or 6-digit Pair Code onboarding (works on Wi-Fi or mobile data) with instant automatic Wi-Fi ↔ mobile data handoff and zombie-socket recovery",
       "Zero-cloud local Wi-Fi sync with automatic failover to a zero-knowledge AES-256-GCM encrypted relay",
-      "Live SMS, 1-click OTP copy, Contacts, Dual-SIM calling, Notifications with quick replies & synced music player",
-      "High-speed LAN file & photo/video streaming (drag & drop, pinch-zoom, HTTP 206 seeking) + two-way remote Mac folder browser",
+      "Live SMS, smart 1-click OTP copy, Contacts, Dual-SIM calling with live Dialer-synced call duration timer, Notifications with quick replies & synced music player",
+      "High-speed LAN file & photo/video streaming with live transfer stats on both Mac and Android (bytes, %, speed, ETA & completion time), drag & drop, pinch-zoom, HTTP 206 seeking & two-way remote Mac folder browser",
       "Live H.264 screen mirroring with remote touch control & 1-tap pause for banking/UPI apps",
       "Always-on background sync: macOS Menu Bar tray + silent auto-start on reboot (~220 MB RAM), Android keep-alive (~92 MB RAM, <0.1% idle battery)",
     ],
@@ -130,8 +130,8 @@ export const PROJECTS: Project[] = [
     links: {
       github: "https://github.com/GaneshPulikanti/DroidLink",
       release: "https://github.com/GaneshPulikanti/DroidLink/releases/latest",
-      macDmgUrl: "https://github.com/GaneshPulikanti/DroidLink/releases/download/v0.1.6/DroidLink-0.1.0-arm64.dmg",
-      androidApkUrl: "https://github.com/GaneshPulikanti/DroidLink/releases/download/v0.1.6/DroidLink-0.1.6.apk",
+      macDmgUrl: "https://github.com/GaneshPulikanti/DroidLink/releases/download/v0.1.8/DroidLink-0.1.0-arm64.dmg",
+      androidApkUrl: "https://github.com/GaneshPulikanti/DroidLink/releases/download/v0.1.8/DroidLink-0.1.8.apk",
     },
     accentColor: "#C43859",
   },
